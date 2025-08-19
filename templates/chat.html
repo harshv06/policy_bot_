@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Consultadd AI Assistant | Professional Policy Advisor</title>
+
+    <!-- Modern CSS Framework -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+
+    <!-- Custom Styles -->
+    <style>
+      :root {
+        --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        --dark-bg: #1a1d29;
+        --card-bg: #ffffff;
+        --message-bg: #f8fafc;
+        --border-color: #e2e8f0;
+        --text-primary: #2d3748;
+        --text-secondary: #718096;
+        --shadow-light: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        --shadow-medium: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        --shadow-heavy: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        --border-radius: 16px;
+        --border-radius-sm: 12px;
+        --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .chat-container {
+        width: 100%;
+        max-width: 900px;
+        height: 85vh;
+        background: var(--card-bg);
+        border-radius: var(--border-radius);
+        box-shadow: var(--shadow-heavy);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      /* Header Styles */
+      .chat-header {
+        background: var(--primary-gradient);
+        color: white;
+        padding: 24px 32px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .chat-header::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/><circle cx="50" cy="10" r="1" fill="white" opacity="0.1"/><circle cx="10" cy="90" r="1" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+        opacity: 0.1;
+      }
+
+      .header-left {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .ai-avatar {
+        width: 52px;
+        height: 52px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        position: relative;
+        backdrop-filter: blur(10px);
+        border: 2px solid rgba(255, 255, 255, 0.3);
+      }
+
+      .ai-avatar::after {
+        content: "";
+        position: absolute;
+        width: 12px;
+        height: 12px;
+        background: #10b981;
+        border-radius: 50%;
+        bottom: 2px;
+        right: 2px;
+        border: 2px solid white;
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.8;
+          transform: scale(1.1);
+        }
+      }
+
+      .header-info h2 {
+        font-size: 20px;
+        font-weight: 600;
+        margin: 0;
+        letter-spacing: -0.025em;
+      }
+
+      .header-info p {
+        margin: 4px 0 0 0;
+        opacity: 0.9;
+        font-size: 14px;
+        font-weight: 400;
+      }
+
+      .header-actions {
+        display: flex;
+        gap: 12px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .btn-header {
+        background: rgba(255, 255, 255, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: white;
+        padding: 8px 16px;
+        border-radius: var(--border-radius-sm);
+        transition: var(--transition);
+        backdrop-filter: blur(10px);
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      .btn-header:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px -8px rgba(0, 0, 0, 0.3);
+        color: white;
+      }
+
+      /* Status Bar */
+      .status-bar {
+        background: linear-gradient(90deg, #f7fafc 0%, #edf2f7 100%);
+        padding: 12px 32px;
+        border-bottom: 1px solid var(--border-color);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 13px;
+        color: var(--text-secondary);
+      }
+
+      .status-indicator {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .status-dot {
+        width: 8px;
+        height: 8px;
+        background: #10b981;
+        border-radius: 50%;
+        animation: pulse 2s infinite;
+      }
+
+      /* Chat Messages Area */
+      .chat-messages {
+        flex: 1;
+        padding: 32px;
+        overflow-y: auto;
+        background: #fafbfc;
+        background-image: radial-gradient(
+          circle at 1px 1px,
+          rgba(255, 255, 255, 0.8) 1px,
+          transparent 0
+        );
+        background-size: 20px 20px;
+        position: relative;
+      }
+
+      .chat-messages::-webkit-scrollbar {
+        width: 6px;
+      }
+
+      .chat-messages::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      .chat-messages::-webkit-scrollbar-thumb {
+        background: linear-gradient(180deg, #cbd5e0, #a0aec0);
+        border-radius: 3px;
+      }
+
+      /* Message Styles */
+      .message {
+        display: flex;
+        margin-bottom: 24px;
+        animation: messageSlideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      @keyframes messageSlideIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .message.user {
+        justify-content: flex-end;
+      }
+
+      .message.bot {
+        justify-content: flex-start;
+      }
+
+      .message-content {
+        max-width: 75%;
+        position: relative;
+      }
+
+      .message-bubble {
+        padding: 16px 20px;
+        border-radius: var(--border-radius);
+        position: relative;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .user .message-bubble {
+        background: var(--primary-gradient);
+        color: white;
+        margin-left: auto;
+        border-bottom-right-radius: 6px;
+        box-shadow: var(--shadow-medium);
+      }
+
+      .bot .message-bubble {
+        background: white;
+        color: var(--text-primary);
+        border-bottom-left-radius: 6px;
+        box-shadow: var(--shadow-light);
+        border: 1px solid var(--border-color);
+      }
+
+      .message-time {
+        font-size: 11px;
+        opacity: 0.7;
+        margin-top: 8px;
+        display: block;
+        text-align: right;
+      }
+
+      .bot .message-time {
+        text-align: left;
+      }
+
+      /* Avatar Styles */
+      .message-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        margin: 0 12px;
+        flex-shrink: 0;
+        box-shadow: var(--shadow-light);
+        border: 2px solid white;
+      }
+
+      .user-avatar {
+        background: var(--secondary-gradient);
+        color: white;
+        order: 2;
+      }
+
+      .bot-avatar {
+        background: var(--success-gradient);
+        color: white;
+      }
+
+      /* Typing Indicator */
+      .typing-indicator-container {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+
+      .typing-bubble {
+        background: white;
+        padding: 16px 20px;
+        border-radius: var(--border-radius);
+        border-bottom-left-radius: 6px;
+        box-shadow: var(--shadow-light);
+        border: 1px solid var(--border-color);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .typing-dots {
+        display: flex;
+        gap: 4px;
+      }
+
+      .typing-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        animation: typingAnimation 1.5s infinite ease-in-out;
+      }
+
+      .typing-dot:nth-child(1) {
+        animation-delay: 0ms;
+      }
+      .typing-dot:nth-child(2) {
+        animation-delay: 200ms;
+      }
+      .typing-dot:nth-child(3) {
+        animation-delay: 400ms;
+      }
+
+      @keyframes typingAnimation {
+        0%,
+        60%,
+        100% {
+          transform: scale(1);
+          opacity: 0.7;
+        }
+        30% {
+          transform: scale(1.2);
+          opacity: 1;
+        }
+      }
+
+      .typing-text {
+        color: var(--text-secondary);
+        font-size: 13px;
+        font-weight: 500;
+      }
+
+      /* Input Area */
+      .chat-input {
+        padding: 24px 32px;
+        background: white;
+        border-top: 1px solid var(--border-color);
+        position: relative;
+      }
+
+      .input-container {
+        display: flex;
+        gap: 12px;
+        align-items: flex-end;
+        position: relative;
+      }
+
+      .input-field {
+        flex: 1;
+        background: #f7fafc;
+        border: 2px solid transparent;
+        border-radius: var(--border-radius);
+        padding: 16px 20px;
+        font-size: 15px;
+        color: var(--text-primary);
+        transition: var(--transition);
+        resize: none;
+        min-height: 56px;
+        max-height: 120px;
+        line-height: 1.5;
+        font-family: inherit;
+      }
+
+      .input-field:focus {
+        outline: none;
+        background: white;
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+      }
+
+      .input-field::placeholder {
+        color: var(--text-secondary);
+      }
+
+      .send-button {
+        background: var(--primary-gradient);
+        color: white;
+        border: none;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: var(--transition);
+        box-shadow: var(--shadow-medium);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .send-button:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-heavy);
+      }
+
+      .send-button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .send-button::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.2),
+          transparent
+        );
+        transition: left 0.5s;
+      }
+
+      .send-button:hover::before {
+        left: 100%;
+      }
+
+      /* Quick Actions */
+      .quick-actions {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 16px;
+        flex-wrap: wrap;
+      }
+
+      .quick-action-btn {
+        background: rgba(102, 126, 234, 0.1);
+        color: #667eea;
+        border: 1px solid rgba(102, 126, 234, 0.2);
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-size: 13px;
+        cursor: pointer;
+        transition: var(--transition);
+        font-weight: 500;
+      }
+
+      .quick-action-btn:hover {
+        background: rgba(102, 126, 234, 0.2);
+        transform: translateY(-1px);
+      }
+
+      /* Formatted Response Styles */
+      .formatted-response {
+        line-height: 1.6;
+      }
+
+      .formatted-response strong,
+      .formatted-response b {
+        color: #2d3748;
+        font-weight: 600;
+      }
+
+      .formatted-response ul,
+      .formatted-response ol {
+        margin: 12px 0;
+        padding-left: 20px;
+      }
+
+      .formatted-response li {
+        margin: 6px 0;
+        line-height: 1.5;
+      }
+
+      .formatted-response p {
+        margin: 12px 0;
+        line-height: 1.6;
+      }
+
+      .formatted-response h1,
+      .formatted-response h2,
+      .formatted-response h3 {
+        color: #2d3748;
+        margin: 20px 0 12px 0;
+        font-weight: 600;
+      }
+
+      .formatted-response code {
+        background: rgba(102, 126, 234, 0.1);
+        color: #667eea;
+        padding: 3px 6px;
+        border-radius: 4px;
+        font-size: 0.9em;
+        font-weight: 500;
+      }
+
+      /* Error Styles */
+      .error-message .message-bubble {
+        background: linear-gradient(135deg, #fed7d7, #feb2b2) !important;
+        color: #c53030 !important;
+        border-color: #fc8181 !important;
+      }
+
+      /* Welcome Message */
+      .welcome-message {
+        background: linear-gradient(135deg, #e6fffa, #b2f5ea);
+        border: 1px solid #81e6d9;
+        border-radius: var(--border-radius);
+        padding: 24px;
+        margin-bottom: 24px;
+        text-align: center;
+      }
+
+      .welcome-title {
+        font-size: 18px;
+        font-weight: 600;
+        color: #234e52;
+        margin-bottom: 8px;
+      }
+
+      .welcome-text {
+        color: #2c7a7b;
+        line-height: 1.5;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        body {
+          padding: 10px;
+        }
+
+        .chat-container {
+          height: 95vh;
+          border-radius: 12px;
+        }
+
+        .chat-header,
+        .status-bar,
+        .chat-messages,
+        .chat-input {
+          padding-left: 20px;
+          padding-right: 20px;
+        }
+
+        .message-content {
+          max-width: 85%;
+        }
+
+        .header-info h2 {
+          font-size: 18px;
+        }
+
+        .quick-actions {
+          display: none;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .header-left {
+          gap: 12px;
+        }
+
+        .ai-avatar {
+          width: 44px;
+          height: 44px;
+          font-size: 20px;
+        }
+
+        .header-info h2 {
+          font-size: 16px;
+        }
+
+        .header-info p {
+          font-size: 13px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="chat-container">
+      <!-- Header -->
+      <div class="chat-header">
+        <div class="header-left">
+          <div class="ai-avatar">
+            <i class="fas fa-robot"></i>
+          </div>
+          <div class="header-info">
+            <h2>Consultadd AI Assistant</h2>
+            <p>Your Professional Policy Advisor</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-header" id="clearHistory">
+            <i class="fas fa-trash-alt me-2"></i>Clear Chat
+          </button>
+          <button class="btn btn-header" id="settingsBtn">
+            <i class="fas fa-cog"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Status Bar -->
+      <div class="status-bar">
+        <div class="status-indicator">
+          <div class="status-dot"></div>
+          <span>AI Assistant Online</span>
+        </div>
+        <div class="connection-info">
+          <i class="fas fa-shield-alt me-1"></i>
+          <span>Secure Connection</span>
+        </div>
+      </div>
+
+      <!-- Messages Area -->
+      <div class="chat-messages" id="chatMessages">
+        <!-- Welcome Message -->
+        <div class="welcome-message">
+          <div class="welcome-title">
+            <i class="fas fa-sparkles me-2"></i>
+            Welcome to Your AI-Powered Policy Assistant
+          </div>
+          <div class="welcome-text">
+            I'm here to help you with company policies, leave applications, and
+            HR-related queries. Ask me anything about your workplace guidelines,
+            benefits, or procedures.
+          </div>
+        </div>
+      </div>
+
+      <!-- Input Area -->
+      <div class="chat-input">
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+          <button
+            class="quick-action-btn"
+            data-message="What are the leave policies?"
+          >
+            <i class="fas fa-calendar-alt me-1"></i>Leave Policies
+          </button>
+          <button
+            class="quick-action-btn"
+            data-message="How do I apply for leave?"
+          >
+            <i class="fas fa-file-alt me-1"></i>Apply Leave
+          </button>
+          <button class="quick-action-btn" data-message="What are my benefits?">
+            <i class="fas fa-gift me-1"></i>Benefits
+          </button>
+          <button
+            class="quick-action-btn"
+            data-message="Company holiday calendar"
+          >
+            <i class="fas fa-calendar-check me-1"></i>Holidays
+          </button>
+        </div>
+
+        <!-- Input Container -->
+        <div class="input-container">
+          <textarea
+            class="input-field"
+            id="messageInput"
+            placeholder="Ask me about company policies, leave applications, benefits..."
+            rows="1"
+          ></textarea>
+          <button class="send-button" id="sendButton">
+            <i class="fas fa-paper-plane"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+      class ModernChatBot {
+        constructor() {
+          this.sessionId =
+            "session_" + Math.random().toString(36).substr(2, 12);
+          this.isTyping = false;
+          this.messageQueue = [];
+          this.init();
+        }
+
+        init() {
+          this.bindEvents();
+          this.autoResizeTextarea();
+          this.focusInput();
+          console.log(
+            "🤖 AI Assistant initialized with session:",
+            this.sessionId
+          );
+        }
+
+        bindEvents() {
+          // Send button click
+          $("#sendButton").on("click", () => this.sendMessage());
+
+          // Enter key handling (Shift+Enter for new line, Enter to send)
+          $("#messageInput").on("keydown", (e) => {
+            if (e.key === "Enter" && !e.shiftKey) {
+              e.preventDefault();
+              this.sendMessage();
+            }
+          });
+
+          // Quick action buttons
+          $(".quick-action-btn").on("click", (e) => {
+            const message = $(e.target)
+              .closest(".quick-action-btn")
+              .data("message");
+            $("#messageInput").val(message);
+            this.sendMessage();
+          });
+
+          // Clear history
+          $("#clearHistory").on("click", () => this.clearHistory());
+
+          // Settings button
+          $("#settingsBtn").on("click", () => this.showSettings());
+
+          // Auto-focus on input when clicking anywhere in chat
+          $(".chat-container").on("click", () => {
+            if (!window.getSelection().toString()) {
+              this.focusInput();
+            }
+          });
+        }
+
+        autoResizeTextarea() {
+          const textarea = document.getElementById("messageInput");
+          textarea.addEventListener("input", () => {
+            textarea.style.height = "auto";
+            const newHeight = Math.min(textarea.scrollHeight, 120);
+            textarea.style.height = newHeight + "px";
+          });
+        }
+
+        focusInput() {
+          setTimeout(() => $("#messageInput").focus(), 100);
+        }
+
+        async sendMessage() {
+          const input = $("#messageInput");
+          const message = input.val().trim();
+
+          if (!message || this.isTyping) return;
+
+          // Add user message immediately
+          this.addUserMessage(message);
+
+          // Clear input and disable send button
+          input.val("").css("height", "auto");
+          this.toggleSendButton(false);
+
+          // Show typing indicator
+          this.showTypingIndicator();
+
+          try {
+            const response = await this.callAPI(message);
+            this.hideTypingIndicator();
+            this.addBotMessage(response);
+          } catch (error) {
+            this.hideTypingIndicator();
+            this.addErrorMessage(error.message);
+          } finally {
+            this.toggleSendButton(true);
+            this.focusInput();
+          }
+        }
+
+        async callAPI(message) {
+          const response = await fetch("/get", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/x-www-form-urlencoded",
+            },
+            body: new URLSearchParams({
+              msg: message,
+              session_id: this.sessionId,
+            }),
+          });
+
+          if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+          }
+
+          const data = await response.json();
+
+          if (data.error) {
+            throw new Error(data.error);
+          }
+
+          return data;
+        }
+
+        addUserMessage(message) {
+          const timestamp = this.getCurrentTime();
+          const messageHtml = `
+            <div class="message user">
+              <div class="message-content">
+                <div class="message-bubble">
+                  ${this.escapeHtml(message)}
+                  <span class="message-time">${timestamp}</span>
+                </div>
+              </div>
+              <div class="message-avatar user-avatar">
+                <i class="fas fa-user"></i>
+              </div>
+            </div>
+          `;
+
+          $("#chatMessages").append(messageHtml);
+          this.scrollToBottom();
+        }
+
+        addBotMessage(response) {
+          const timestamp = this.getCurrentTime();
+          const isFormatted = response.formatted || false;
+          const message = response.answer || response;
+
+          const messageContent = isFormatted
+            ? message
+            : this.escapeHtml(message);
+
+          const messageHtml = `
+            <div class="message bot">
+              <div class="message-avatar bot-avatar">
+                <i class="fas fa-robot"></i>
+              </div>
+              <div class="message-content">
+                <div class="message-bubble">
+                  <div class="formatted-response">
+                    ${messageContent}
+                  </div>
+                  <span class="message-time">${timestamp}</span>
+                </div>
+              </div>
+            </div>
+          `;
+
+          $("#chatMessages").append(messageHtml);
+          this.scrollToBottom();
+
+          // Add subtle animation
+          $(".message:last-child").hide().fadeIn(400);
+        }
+
+        addErrorMessage(error) {
+          const timestamp = this.getCurrentTime();
+          const messageHtml = `
+            <div class="message bot">
+              <div class="message-avatar bot-avatar">
+                <i class="fas fa-exclamation-triangle"></i>
+              </div>
+              <div class="message-content">
+                <div class="message-bubble error-message">
+                  <div class="formatted-response">
+                    <i class="fas fa-exclamation-circle me-2"></i>
+                    <strong>I apologize for the inconvenience.</strong><br>
+                    ${this.escapeHtml(error)}
+                    <br><br>
+                    <small>Please try rephrasing your question or contact support if the issue persists.</small>
+                  </div>
+                  <span class="message-time">${timestamp}</span>
+                </div>
+              </div>
+            </div>
+          `;
+
+          $("#chatMessages").append(messageHtml);
+          this.scrollToBottom();
+        }
+
+        showTypingIndicator() {
+          if ($("#typingIndicator").length) return;
+
+          this.isTyping = true;
+          const typingHtml = `
+            <div class="typing-indicator-container" id="typingIndicator">
+              <div class="message-avatar bot-avatar">
+                <i class="fas fa-robot"></i>
+              </div>
+              <div class="typing-bubble">
+                <div class="typing-dots">
+                  <div class="typing-dot"></div>
+                  <div class="typing-dot"></div>
+                  <div class="typing-dot"></div>
+                </div>
+                <span class="typing-text">AI is analyzing your query...</span>
+              </div>
+            </div>
+          `;
+
+          $("#chatMessages").append(typingHtml);
+          this.scrollToBottom();
+        }
+
+        hideTypingIndicator() {
+          this.isTyping = false;
+          $("#typingIndicator").fadeOut(300, function () {
+            $(this).remove();
+          });
+        }
+
+        toggleSendButton(enabled) {
+          const button = $("#sendButton");
+          button.prop("disabled", !enabled);
+
+          if (enabled) {
+            button.html('<i class="fas fa-paper-plane"></i>');
+          } else {
+            button.html('<i class="fas fa-spinner fa-spin"></i>');
+          }
+        }
+
+        async clearHistory() {
+          const result = await this.showConfirmDialog(
+            "Clear Chat History",
+            "Are you sure you want to clear all conversation history? This action cannot be undone."
+          );
+
+          if (!result) return;
+
+          try {
+            await fetch("/clear_history", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/x-www-form-urlencoded",
+              },
+              body: new URLSearchParams({
+                session_id: this.sessionId,
+              }),
+            });
+
+            // Clear messages with animation
+            $(".message, .welcome-message").fadeOut(300, function () {
+              $(this).remove();
+            });
+
+            // Add new welcome message after clearing
+            setTimeout(() => {
+              this.addWelcomeMessage();
+            }, 400);
+          } catch (error) {
+            this.addErrorMessage(
+              "Failed to clear chat history. Please try again."
+            );
+          }
+        }
+
+        addWelcomeMessage() {
+          const welcomeHtml = `
+            <div class="welcome-message">
+              <div class="welcome-title">
+                <i class="fas fa-refresh me-2"></i>
+                Chat History Cleared
+              </div>
+              <div class="welcome-text">
+                I'm ready to help you with fresh queries about company policies and procedures.
+              </div>
+            </div>
+          `;
+
+          $("#chatMessages").append(welcomeHtml);
+          $(".welcome-message:last").hide().fadeIn(400);
+        }
+
+        showSettings() {
+          // Placeholder for settings modal
+          this.showInfoDialog(
+            "Settings",
+            `
+            <div class="text-start">
+              <h6><i class="fas fa-info-circle me-2"></i>Session Information</h6>
+              <p><strong>Session ID:</strong> ${this.sessionId}</p>
+              <p><strong>Status:</strong> <span class="text-success">Connected</span></p>
+              <p><strong>Model:</strong> Advanced AI Assistant</p>
+              <hr>
+              <h6><i class="fas fa-shield-alt me-2"></i>Privacy & Security</h6>
+              <p><small>Your conversations are encrypted and session-based. 
+              No personal data is permanently stored.</small></p>
+            </div>
+            `
+          );
+        }
+
+        async showConfirmDialog(title, message) {
+          return new Promise((resolve) => {
+            const modal = `
+              <div class="modal fade" id="confirmModal" tabindex="-1">
+                <div class="modal-dialog modal-dialog-centered">
+                  <div class="modal-content" style="border-radius: 16px; border: none; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);">
+                    <div class="modal-header border-0" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 16px 16px 0 0;">
+                      <h5 class="modal-title">${title}</h5>
+                    </div>
+                    <div class="modal-body">
+                      <p>${message}</p>
+                    </div>
+                    <div class="modal-footer border-0">
+                      <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                      <button type="button" class="btn btn-primary" id="confirmBtn" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none;">Confirm</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+
+            $("body").append(modal);
+            const modalEl = new bootstrap.Modal(
+              document.getElementById("confirmModal")
+            );
+            modalEl.show();
+
+            $("#confirmBtn").on("click", () => {
+              modalEl.hide();
+              resolve(true);
+            });
+
+            $("#confirmModal").on("hidden.bs.modal", () => {
+              $("#confirmModal").remove();
+              resolve(false);
+            });
+          });
+        }
+
+        showInfoDialog(title, content) {
+          const modal = `
+            <div class="modal fade" id="infoModal" tabindex="-1">
+              <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content" style="border-radius: 16px; border: none; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);">
+                  <div class="modal-header border-0" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 16px 16px 0 0;">
+                    <h5 class="modal-title">${title}</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                  </div>
+                  <div class="modal-body">
+                    ${content}
+                  </div>
+                  <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none;">Close</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+
+          $("body").append(modal);
+          const modalEl = new bootstrap.Modal(
+            document.getElementById("infoModal")
+          );
+          modalEl.show();
+
+          $("#infoModal").on("hidden.bs.modal", () => {
+            $("#infoModal").remove();
+          });
+        }
+
+        getCurrentTime() {
+          const now = new Date();
+          return now.toLocaleTimeString("en-US", {
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: true,
+          });
+        }
+
+        scrollToBottom() {
+          const chatMessages = $("#chatMessages")[0];
+          const scrollOptions = {
+            top: chatMessages.scrollHeight,
+            behavior: "smooth",
+          };
+          chatMessages.scrollTo(scrollOptions);
+        }
+
+        escapeHtml(text) {
+          const map = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;",
+          };
+          return text.replace(/[&<>"']/g, (m) => map[m]);
+        }
+      }
+
+      // Initialize the chatbot when DOM is ready
+      $(document).ready(() => {
+        new ModernChatBot();
+      });
+    </script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
